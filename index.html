@@ -2,230 +2,353 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1280">
-    <title>izitchar-personalpage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>izitchar@kali | Cybersecurity student</title>
+    <meta name="description" content="izitchar's personal page: a Kali Linux style desktop. Cybersecurity major at Binus University.">
+    <meta name="theme-color" content="#16171b">
 
-    <link rel="stylesheet" href="style.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="izitchar@kali">
+    <meta property="og:description" content="Cybersecurity major at Binus University. Poke around my Kali style desktop.">
+    <meta property="og:image" content="assets/Screenshot%202025-11-16%20220504.png">
+
     <link rel="icon" type="image/png" href="assets/logo.png">
-    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <div id="launcher" class="launcher">
-        <div class="launcher-window">
-            
-            <div class="search-container">
-                <div class="search-box">
-                    <img src="assets/search.svg" class="search-icon" alt="search">
-                    <input type="text" id="launcher-search-input" placeholder="">
+
+    <!-- Top panel -->
+    <header class="panel" role="toolbar" aria-label="Taskbar">
+        <button class="panel-btn panel-logo" id="launcher-button" aria-label="Applications menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="launcher" data-tip="Applications">
+            <img src="assets/cmd.svg" alt="">
+        </button>
+        <span class="panel-divider" aria-hidden="true"></span>
+
+        <nav class="panel-apps" aria-label="Pinned apps">
+            <button class="panel-btn panel-app" data-app="home" aria-label="Home" data-tip="Home">
+                <img src="assets/home.svg" alt="">
+            </button>
+            <button class="panel-btn panel-app" data-app="terminal" aria-label="Terminal" data-tip="Terminal">
+                <img src="assets/terminal.svg" alt="">
+            </button>
+            <button class="panel-btn panel-app" data-app="projects" aria-label="Projects" data-tip="Projects">
+                <img src="assets/project.svg" alt="">
+            </button>
+            <button class="panel-btn panel-app" data-app="links" aria-label="Links" data-tip="Links">
+                <img src="assets/links.png" alt="">
+            </button>
+            <button class="panel-btn panel-app" data-app="music" aria-label="Music" data-tip="Music">
+                <img src="assets/music.svg" alt="">
+            </button>
+            <button class="panel-btn panel-app" data-app="calculator" aria-label="Calculator" data-tip="Calculator">
+                <img src="assets/calculator.svg" alt="">
+            </button>
+        </nav>
+
+        <div class="panel-tray">
+            <button class="panel-btn" id="mute-button" aria-label="Mute sounds" aria-pressed="false" data-tip="Sound on">
+                <img src="assets/sound-on.svg" alt="">
+            </button>
+            <time class="panel-clock" id="panel-clock" aria-live="off"></time>
+        </div>
+    </header>
+
+    <!-- Desktop icons -->
+    <main class="desktop" id="desktop" aria-label="Desktop">
+        <div class="desktop-icons">
+            <button class="desktop-icon" data-app="home">
+                <span class="desktop-icon-img"><img src="assets/home.svg" alt=""></span>
+                <span class="desktop-icon-label">README.md</span>
+            </button>
+            <button class="desktop-icon" data-app="terminal">
+                <span class="desktop-icon-img"><img src="assets/terminal.svg" alt=""></span>
+                <span class="desktop-icon-label">Terminal</span>
+            </button>
+            <button class="desktop-icon" data-app="projects">
+                <span class="desktop-icon-img"><img src="assets/project.svg" alt=""></span>
+                <span class="desktop-icon-label">Projects</span>
+            </button>
+            <button class="desktop-icon" data-app="links">
+                <span class="desktop-icon-img"><img src="assets/links.png" alt=""></span>
+                <span class="desktop-icon-label">Links</span>
+            </button>
+            <button class="desktop-icon" data-app="music">
+                <span class="desktop-icon-img"><img src="assets/music.svg" alt=""></span>
+                <span class="desktop-icon-label">Music</span>
+            </button>
+            <button class="desktop-icon" data-app="calculator">
+                <span class="desktop-icon-img"><img src="assets/calculator.svg" alt=""></span>
+                <span class="desktop-icon-label">Calculator</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Applications menu -->
+    <div class="launcher" id="launcher" role="dialog" aria-modal="false" aria-label="Applications" hidden>
+        <div class="launcher-user">
+            <img src="assets/pfp.png" alt="" class="launcher-avatar">
+            <div>
+                <p class="launcher-name">izitchar</p>
+                <p class="launcher-sub">Cybersecurity @ Binus University</p>
+            </div>
+        </div>
+
+        <label class="launcher-search">
+            <img src="assets/search.svg" alt="">
+            <input type="text" id="launcher-search" placeholder="Search apps" aria-label="Search apps" autocomplete="off" spellcheck="false">
+        </label>
+
+        <ul class="launcher-list" id="launcher-list" role="listbox" aria-label="Apps">
+            <li role="option" class="launcher-item" data-app="terminal" data-keywords="terminal shell cli zsh command">
+                <img src="assets/terminal.svg" alt="">
+                <span><strong>Terminal</strong><small>Command line, try <code>help</code></small></span>
+            </li>
+            <li role="option" class="launcher-item" data-app="home" data-keywords="home readme about me profile">
+                <img src="assets/home.svg" alt="">
+                <span><strong>README.md</strong><small>Who I am</small></span>
+            </li>
+            <li role="option" class="launcher-item" data-app="projects" data-keywords="projects portfolio github repos code">
+                <img src="assets/project.svg" alt="">
+                <span><strong>Projects</strong><small>Things I've built</small></span>
+            </li>
+            <li role="option" class="launcher-item" data-app="links" data-keywords="links socials contact instagram github discord tiktok spotify">
+                <img src="assets/links.png" alt="">
+                <span><strong>Links</strong><small>Find me online</small></span>
+            </li>
+            <li role="option" class="launcher-item" data-app="music" data-keywords="music spotify songs playlist">
+                <img src="assets/music.svg" alt="">
+                <span><strong>Music</strong><small>My favs songs of all time ;)</small></span>
+            </li>
+            <li role="option" class="launcher-item" data-app="calculator" data-keywords="calculator math calc">
+                <img src="assets/calculator.svg" alt="">
+                <span><strong>Calculator</strong><small>Basic arithmetic</small></span>
+            </li>
+        </ul>
+        <div class="launcher-empty" id="launcher-empty" hidden>
+            <p>No apps match that search.</p>
+            <button class="btn" type="button" id="launcher-clear">Clear search</button>
+        </div>
+
+        <p class="launcher-hint">
+            <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+            <span><kbd>Enter</kbd> open</span>
+            <span><kbd>Esc</kbd> close</span>
+        </p>
+    </div>
+
+    <!-- README / Home -->
+    <section class="window" id="win-home" data-app="home" role="dialog" aria-labelledby="title-home" hidden>
+        <div class="title-bar">
+            <img class="title-icon" src="assets/home.svg" alt="">
+            <h2 class="title-text" id="title-home">~/README.md</h2>
+            <div class="controls">
+                <button class="control-btn" data-action="minimize" aria-label="Minimize"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5h8"/></svg></button>
+                <button class="control-btn" data-action="maximize" aria-label="Maximize"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1"/></svg></button>
+                <button class="control-btn control-close" data-action="close" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+            </div>
+        </div>
+        <div class="window-content home-content">
+            <div class="neofetch">
+                <img class="neofetch-avatar" src="assets/pfp.png" alt="izitchar's profile picture">
+                <div class="neofetch-info">
+                    <p class="neofetch-greet">Hellooo, i'm izitchar</p>
+                    <p class="neofetch-host"><span class="c-accent">izitchar</span>@<span class="c-accent">kali</span></p>
+                    <p class="neofetch-rule" aria-hidden="true">-------------</p>
+                    <dl class="neofetch-list">
+                        <div><dt>Major</dt><dd>Cybersecurity</dd></div>
+                        <div><dt>Campus</dt><dd>Binus University</dd></div>
+                        <div><dt>Into</dt><dd>security, ethical hacking, the hacking mindset (the good kind)</dd></div>
+                        <div><dt>Also</dt><dd>personal projects, open source, making content</dd></div>
+                    </dl>
+                    <div class="neofetch-colors" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
                 </div>
             </div>
+            <div class="home-actions">
+                <button class="btn btn-primary" data-open="terminal">Open terminal</button>
+                <button class="btn" data-open="projects">See projects</button>
+                <button class="btn" data-open="links">Find me online</button>
+            </div>
+        </div>
+    </section>
 
-            <div class="launcher-body">
-                
-                <div class="launcher-sidebar">
-                    
-                    <div class="launcher-item" onclick="openApp('terminal')" onmouseover="showDetails('Command Line Interface')">
-                        <img src="assets/terminal.svg" alt="icon"> <span>Terminal</span>
-                    </div>
-
-                    <div class="launcher-item" onclick="openApp('home')" onmouseover="showDetails('Access your personal files')">
-                        <img src="assets/home.svg" alt="icon">
-                        <span>Home</span>
-                    </div>
-
-                    <div class="launcher-item" onclick="openApp('music-app')" onmouseover="showDetails('my favs songs of all time ;)')">
-                        <img src="assets/music.svg" alt="icon"> <span>Music</span>
-                    </div>
-
-                    <div class="launcher-item" onclick="openApp('calculator')" onmouseover="showDetails('Basic arithmetic operations')">
-                        <img src="assets/calculator.svg" alt="icon"> <span>Calculator</span>
-                    </div>
-
-                    <div class="launcher-item" onclick="openApp('links')" onmouseover="showDetails('Connect with me online')">
-                        <img src="assets/links.png" alt="icon">
-                        <span>Links</span>
-                    </div>
-
-                    <div class="launcher-item" onclick="openApp('project')" onmouseover="showDetails('View my portfolio projects')">
-                        <img src="assets/project.svg" alt="icon">
-                        <span>Projects</span>
-                    </div>
-
+    <!-- Terminal -->
+    <section class="window window-terminal" id="win-terminal" data-app="terminal" role="dialog" aria-labelledby="title-terminal" hidden>
+        <div class="title-bar">
+            <img class="title-icon" src="assets/terminal.svg" alt="">
+            <h2 class="title-text" id="title-terminal">izitchar@kali: ~</h2>
+            <div class="controls">
+                <button class="control-btn" data-action="minimize" aria-label="Minimize"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5h8"/></svg></button>
+                <button class="control-btn" data-action="maximize" aria-label="Maximize"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1"/></svg></button>
+                <button class="control-btn control-close" data-action="close" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+            </div>
+        </div>
+        <div class="window-content terminal" id="terminal">
+            <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+            <div class="terminal-prompt-line" id="terminal-prompt-line">
+                <div class="prompt" aria-hidden="true">
+                    <span class="prompt-top"><span class="prompt-frame">┌──(</span><span class="prompt-user">izitchar㉿kali</span><span class="prompt-frame">)-[</span><span class="prompt-path">~</span><span class="prompt-frame">]</span></span>
+                    <span class="prompt-bottom"><span class="prompt-frame">└─</span><span class="prompt-dollar">$</span></span>
                 </div>
-
-                <div class="launcher-preview">
-                    <p id="preview-text">Select an app...</p>
-                </div>
-
+                <input type="text" class="terminal-input" id="terminal-input" aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false">
             </div>
         </div>
-    </div>
-    
-    <div class="task-bar">
-        <ul>
-            <li>
-                <button class="task-button cmd">
-                    <img src="assets/cmd.svg" alt="cmd">
-                </button>
-            </li>
-            <li>
-                <img class="task-divider" src="assets/bar.svg" alt="divider">
-            </li>
-            <li>
-                <button class="task-button home">
-                    <img src="assets/home.svg" alt="home">
-                </button>
-            </li>
-            <li>
-                <button class="task-button terminal">
-                    <img src="assets/terminal.svg" alt="terminal">
-                </button>
-            </li>
-            <li>
-                <button class="task-button links">
-                    <img src="assets/links.png" alt="links">
-                </button>
-            </li>
-            <li>
-                <button class="task-button project">
-                    <img src="assets/project.svg" alt="projects">
-                </button>
-            </li>
-            <li class="task-bar-right">
-                <button class="task-button" id="mute-button">
-                    <img src="assets/sound-on.svg" alt="Mute">
-                </button>
-            </li>
-        </ul> 
-    </div>
+    </section>
 
-    <div class="window" id="terminal-window">
+    <!-- Projects -->
+    <section class="window" id="win-projects" data-app="projects" role="dialog" aria-labelledby="title-projects" hidden>
         <div class="title-bar">
-            <span class="title-text">char@kali - about</span>
+            <img class="title-icon" src="assets/project.svg" alt="">
+            <h2 class="title-text" id="title-projects">~/projects</h2>
             <div class="controls">
-                <button class="control-btn minimize">-</button>
-                <button class="control-btn maximize">□</button>
-                <button class="control-btn close">x</button>
+                <button class="control-btn" data-action="minimize" aria-label="Minimize"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5h8"/></svg></button>
+                <button class="control-btn" data-action="maximize" aria-label="Maximize"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1"/></svg></button>
+                <button class="control-btn control-close" data-action="close" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
             </div>
         </div>
-        
-        <div class="window-content" id="terminal-content">
-            <div class="terminal-line">
-                <span class="prompt">izitchar@kali:~$</span>
-                <input type="text" class="terminal-input" autofocus>
+        <div class="window-content projects-content">
+            <div class="pathbar">
+                <span class="pathbar-path">/home/izitchar/projects</span>
+                <a class="pathbar-link" href="https://github.com/izitChar?tab=repositories" target="_blank" rel="noopener noreferrer">View on GitHub</a>
             </div>
+            <section class="project-group" aria-labelledby="group-personal">
+                <h3 class="project-group-title" id="group-personal">Personal <span class="project-count" id="count-personal"></span></h3>
+                <ul class="project-list" id="project-list" aria-busy="true"></ul>
+            </section>
+            <section class="project-group" aria-labelledby="group-contrib">
+                <h3 class="project-group-title" id="group-contrib">Contributions <span class="project-count" id="count-contrib"></span></h3>
+                <p class="project-group-sub">Projects by other people that I've committed to.</p>
+                <ul class="project-list" id="contrib-list" aria-busy="true"></ul>
+            </section>
         </div>
-    </div>
+    </section>
 
-    <div class="window show" id="home-window">    
+    <!-- Links -->
+    <section class="window" id="win-links" data-app="links" role="dialog" aria-labelledby="title-links" hidden>
         <div class="title-bar">
-            <span class="title-text">char@kali - README.md</span>
+            <img class="title-icon" src="assets/links.png" alt="">
+            <h2 class="title-text" id="title-links">~/links</h2>
             <div class="controls">
-                <button class="control-btn minimize">-</button>
-                <button class="control-btn maximize">□</button>
-                <button class="control-btn close">x</button>
+                <button class="control-btn" data-action="minimize" aria-label="Minimize"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5h8"/></svg></button>
+                <button class="control-btn" data-action="maximize" aria-label="Maximize"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1"/></svg></button>
+                <button class="control-btn control-close" data-action="close" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
             </div>
         </div>
-        
-        <div class="window-content">
-            <p>Welcome to my Home folder!</p>
-            <p>Hellooo, i'm izitchar</p>
-            <img src="assets/pfp.png" alt="profle">
-            <p>currently majoring in Cybersecurity at Binus University</p>
+        <div class="window-content links-content">
+            <p class="links-intro">Wanna talk security, build something, or just hang out? Hit me up.</p>
+            <ul class="link-list">
+                <li>
+                    <a class="link-row" href="https://github.com/izitChar" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/icons/github.svg" alt="">
+                        <span class="link-text"><strong>GitHub</strong><small>izitChar</small></span>
+                        <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <button class="link-row" type="button" data-copy="anjaayaa" data-copy-label="Discord username">
+                        <img src="assets/icons/discord.svg" alt="">
+                        <span class="link-text"><strong>Discord</strong><small>anjaayaa</small></span>
+                        <span class="link-hint">Copy</span>
+                    </button>
+                </li>
+                <li>
+                    <a class="link-row" href="https://instagram.com/charis_surijakko" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/icons/instagram.svg" alt="">
+                        <span class="link-text"><strong>Instagram</strong><small>@charis_surijakko</small></span>
+                        <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a class="link-row" href="https://tiktok.com/@typechar0" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/icons/tiktok.svg" alt="">
+                        <span class="link-text"><strong>TikTok</strong><small>@typechar0</small></span>
+                        <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a class="link-row" href="https://open.spotify.com/user/21vpt5kbpkgvtr7jlbm5nkapq" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/icons/spotify.svg" alt="">
+                        <span class="link-text"><strong>Spotify</strong><small>what i'm listening to</small></span>
+                        <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12"/></svg>
+                    </a>
+                </li>
+            </ul>
         </div>
-    </div>
+    </section>
 
-    <div class="window" id="links-window">
+    <!-- Music -->
+    <section class="window" id="win-music" data-app="music" role="dialog" aria-labelledby="title-music" hidden>
         <div class="title-bar">
-            <span class="title-text">char@kali - links</span>
+            <img class="title-icon" src="assets/music.svg" alt="">
+            <h2 class="title-text" id="title-music">~/music</h2>
             <div class="controls">
-                <button class="control-btn minimize">-</button>
-                <button class="control-btn maximize">□</button>
-                <button class="control-btn close">x</button>
+                <button class="control-btn" data-action="minimize" aria-label="Minimize"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5h8"/></svg></button>
+                <button class="control-btn" data-action="maximize" aria-label="Maximize"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1"/></svg></button>
+                <button class="control-btn control-close" data-action="close" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
             </div>
         </div>
-        
-        <div class="window-content">
-           <div class="links-grid">
-                <button class="link-button" onclick="window.open('https://instagram.com/charis_surijakko', '_blank')">
-                    <img src="assets/instagram.svg" alt="Instagram @charis_surijakko">
-                </button>
-
-                <button class="link-button" onclick="window.open('https://open.spotify.com/user/21vpt5kbpkgvtr7jlbm5nkapq?si=BJa9nuJdRzO6Yxm4xMyQfQ', '_blank')">
-                    <img src="assets/spotify.svg" alt="Spotify">
-                </button>
-
-                <button class="link-button" onclick="window.open('https://github.com/izitChar', '_blank')">
-                    <img src="assets/github.svg" alt="GitHub izitChar">
-                </button>
-
-                <button class="link-button" onclick="window.open('https://discord.com/users/anjaayaa', '_blank')">
-                    <img src="assets/discord.svg" alt="Discord anjaayaa">
-                </button>
-
-                <button class="link-button" onclick="window.open('https://tiktok.com/@typechar0', '_blank')">
-                    <img src="assets/tiktok.svg" alt="TikTok @typechar0">
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div class="window" id="project-window">    
-        <div class="title-bar">
-            <span class="title-text">char@kali - projects</span>
-            <div class="controls">
-                <button class="control-btn minimize">-</button>
-                <button class="control-btn maximize">□</button>
-                <button class="control-btn close">x</button>
-            </div>
-        </div>
-        
-        <div class="window-content">
-            <p>Looks like its missing...</p>
-        </div>
-    </div>
-
-    <div class="window" id="calculator-window">
-        <div class="title-bar">
-            <span class="title-text">Calculator</span>
-            <div class="controls">
-                <button class="control-btn minimize">-</button>
-                <button class="control-btn maximize">□</button>
-                <button class="control-btn close">x</button>
-            </div>
-        </div>
-        
-        <div class="window-content calculator-content">
-            <div class="calculator-body">
-                <div class="calc-display" id="calc-display">0</div>
-                
-                <div class="calc-grid">
-                    <button class="calc-btn operator">+</button>
-                    <button class="calc-btn number">7</button>
-                    <button class="calc-btn number">8</button>
-                    <button class="calc-btn number">9</button>
-
-                    <button class="calc-btn operator">-</button>
-                    <button class="calc-btn number">4</button>
-                    <button class="calc-btn number">5</button>
-                    <button class="calc-btn number">6</button>
-
-                    <button class="calc-btn operator">*</button>
-                    <button class="calc-btn number">1</button>
-                    <button class="calc-btn number">2</button>
-                    <button class="calc-btn number">3</button>
-
-                    <button class="calc-btn operator">/</button>
-                    <button class="calc-btn number">0</button>
-                    <button class="calc-btn number">.</button>
-                    <button class="calc-btn action">=</button>
-
-                    <button class="calc-btn clear">C</button>
+        <div class="window-content music-content">
+            <div class="music-head">
+                <img src="assets/icons/spotify.svg" alt="" class="music-logo">
+                <div>
+                    <p class="music-title">my favs songs of all time ;)</p>
+                    <p class="music-sub">Spotify</p>
                 </div>
             </div>
+            <ol class="song-list" id="song-list"></ol>
+            <a class="btn btn-primary music-cta" href="https://open.spotify.com/user/21vpt5kbpkgvtr7jlbm5nkapq" target="_blank" rel="noopener noreferrer">Open my Spotify</a>
         </div>
-    </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="window window-calc" id="win-calculator" data-app="calculator" role="dialog" aria-labelledby="title-calculator" hidden>
+        <div class="title-bar">
+            <img class="title-icon" src="assets/calculator.svg" alt="">
+            <h2 class="title-text" id="title-calculator">Calculator</h2>
+            <div class="controls">
+                <button class="control-btn" data-action="minimize" aria-label="Minimize"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5h8"/></svg></button>
+                <button class="control-btn" data-action="maximize" aria-label="Maximize"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1"/></svg></button>
+                <button class="control-btn control-close" data-action="close" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+            </div>
+        </div>
+        <div class="window-content calc">
+            <div class="calc-display" aria-live="polite">
+                <div class="calc-expr" id="calc-expr"></div>
+                <div class="calc-result" id="calc-result">0</div>
+            </div>
+            <div class="calc-grid">
+                <button class="calc-btn calc-fn" data-key="clear" aria-label="Clear">AC</button>
+                <button class="calc-btn calc-fn" data-key="back" aria-label="Backspace">⌫</button>
+                <button class="calc-btn calc-fn" data-key="%">%</button>
+                <button class="calc-btn calc-op" data-key="/" aria-label="Divide">÷</button>
+
+                <button class="calc-btn" data-key="7">7</button>
+                <button class="calc-btn" data-key="8">8</button>
+                <button class="calc-btn" data-key="9">9</button>
+                <button class="calc-btn calc-op" data-key="*" aria-label="Multiply">×</button>
+
+                <button class="calc-btn" data-key="4">4</button>
+                <button class="calc-btn" data-key="5">5</button>
+                <button class="calc-btn" data-key="6">6</button>
+                <button class="calc-btn calc-op" data-key="-" aria-label="Minus">−</button>
+
+                <button class="calc-btn" data-key="1">1</button>
+                <button class="calc-btn" data-key="2">2</button>
+                <button class="calc-btn" data-key="3">3</button>
+                <button class="calc-btn calc-op" data-key="+" aria-label="Plus">+</button>
+
+                <button class="calc-btn calc-zero" data-key="0">0</button>
+                <button class="calc-btn" data-key="." aria-label="Decimal point">.</button>
+                <button class="calc-btn calc-eq" data-key="=" aria-label="Equals">=</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>
