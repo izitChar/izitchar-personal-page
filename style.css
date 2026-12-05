@@ -1108,8 +1108,8 @@ code {
    Music
    ========================================================================== */
 #win-music {
-    --w: 400px;
-    --h: 384px;
+    --w: 440px;
+    --h: 612px;
 }
 
 .music-content {
@@ -1142,60 +1142,138 @@ code {
     font-size: var(--text-secondary);
 }
 
-.song-list {
+.music-player {
+    flex: none;
+    min-height: 152px;
+    border-radius: 12px;
+    background: var(--surface-1);
+    overflow: hidden;
+}
+
+.music-player iframe {
+    display: block;
+    width: 100%;
+    height: 152px;
+    border: 0;
+}
+
+.playlist-list {
+    flex: none;
     margin: 0;
     padding: 0;
     list-style: none;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface-1);
-    counter-reset: song;
     overflow: hidden;
 }
 
-.song-list:empty {
-    display: none;
+.playlist {
+    display: flex;
+    align-items: stretch;
 }
 
-.song-list > li + li {
+.playlist + .playlist {
     border-top: 1px solid var(--border);
 }
 
-.song-list a {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
+.playlist-main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
     align-items: center;
     gap: 12px;
+    min-height: 64px;
     padding: 8px 12px;
-    color: inherit;
-    text-decoration: none;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
 }
 
-.song-list a::before {
-    counter-increment: song;
-    content: counter(song);
-    color: var(--text-faint);
-    font-family: var(--font-mono);
-    font-size: var(--text-meta);
-    text-align: right;
-}
-
-.song-list a:hover {
+.playlist-main:hover,
+.playlist-open:hover {
     background: var(--surface-2);
 }
 
-.song-title {
-    display: block;
+.playlist-cover {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+    object-fit: cover;
+    background: var(--surface-3);
+}
+
+.playlist-text {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.playlist-text strong {
     overflow: hidden;
+    font-size: var(--text-secondary);
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.song-artist {
-    display: block;
+.playlist-text small {
     color: var(--text-muted);
     font-size: var(--text-meta);
+}
+
+.playlist-hint {
+    flex: none;
+    padding: 0 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-size: var(--text-meta);
+    line-height: 20px;
+}
+
+.playlist.is-open .playlist-text strong {
+    color: var(--accent-soft);
+}
+
+.playlist.is-open .playlist-hint {
+    border-color: rgba(255, 138, 42, 0.5);
+    color: var(--accent-soft);
+}
+
+.playlist-open {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    border-left: 1px solid var(--border);
+    color: inherit;
+}
+
+.playlist-open:hover .link-arrow {
+    stroke: var(--accent-soft);
+}
+
+/* the list clips its corners, so this tooltip opens to the left instead of below */
+.playlist-open[data-tip]::before {
+    top: 50%;
+    left: auto;
+    right: calc(100% + 8px);
+    transform: translate(4px, -50%);
+}
+
+.playlist-open[data-tip]:focus-visible::before {
+    transform: translate(0, -50%);
+}
+
+@media (hover: hover) {
+    .playlist-open[data-tip]:hover::before {
+        transform: translate(0, -50%);
+    }
 }
 
 .music-cta {

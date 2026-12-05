@@ -12,9 +12,31 @@
         'alvnmee/SKEPTIMAIL',
     ];
 
-    // Songs for the Music app. Each one: { title, artist, url }
-    // url can be any Spotify track link. Leave empty to only show the Spotify button.
-    const SONGS = [];
+    // Playlists for the Music app. url is the Spotify playlist link.
+    // title and cover show right away; when the Music app opens they get refreshed
+    // from Spotify, so a renamed playlist or new cover shows up on its own.
+    const PLAYLISTS = [
+        {
+            url: 'https://open.spotify.com/playlist/3Tj4tD02G2G56YgtVZs43z',
+            title: 'yippie',
+            cover: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da847c2c00efe04d0a2d31ffd8eb',
+        },
+        {
+            url: 'https://open.spotify.com/playlist/1Pyokn1usZCQcmTN3uW3ev',
+            title: 'terserah hipdut',
+            cover: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84327afde5f9fcf453808d89d4',
+        },
+        {
+            url: 'https://open.spotify.com/playlist/3n3VTdxgGqA8ytGxyYWT6d',
+            title: 'sherlock wannabe',
+            cover: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84931bfaa012d2cb002f0063fc',
+        },
+        {
+            url: 'https://open.spotify.com/playlist/6M92RQWReqShSG7z0kcjNJ',
+            title: 'W̶3̶3̶',
+            cover: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da846e6bdb79b46b1c3c61745ad2',
+        },
+    ];
 
     const SOCIALS = [
         { name: 'github', label: 'github.com/izitChar', url: 'https://github.com/izitChar' },
@@ -853,15 +875,92 @@
     /* ======================================================================
        Music window
        ====================================================================== */
-    const songList = $('#song-list');
-    songList.replaceChildren(...SONGS.map((song) => el('li', {},
-        el('a', { href: song.url, target: '_blank', rel: 'noopener noreferrer' },
-            el('span', {},
-                el('span', { class: 'song-title', text: song.title }),
-                el('span', { class: 'song-artist', text: song.artist }),
-            ),
-        ),
-    )));
+    const playlistList = $('#playlist-list');
+    const musicPlayer = $('#music-player');
+    const playlistRows = new Map();
+    let playlistsRefreshed = false;
+
+    const playlistId = (url) => (url.match(/playlist\/([A-Za-z0-9]+)/) || [])[1];
+
+    $('#music-sub').textContent = `${PLAYLISTS.length} playlist${PLAYLISTS.length === 1 ? '' : 's'} on Spotify`;
+
+    function playlistRow(playlist) {
+        const id = playlistId(playlist.url);
+        const row = {
+            data: playlist,
+            cover: el('img', { class: 'playlist-cover', alt: '', width: '48', height: '48', ...(playlist.cover && { src: playlist.cover }) }),
+            title: el('strong', { text: playlist.title }),
+            hint: el('span', { class: 'playlist-hint', 'aria-hidden': 'true', text: 'Listen' }),
+            open: el('a', {
+                class: 'playlist-open',
+                href: playlist.url,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                'aria-label': `Open ${playlist.title} in Spotify`,
+                'data-tip': 'Open in Spotify',
+            }, arrowIcon()),
+        };
+        row.main = el('button', {
+            class: 'playlist-main',
+            type: 'button',
+            'aria-expanded': 'false',
+            'aria-controls': 'music-player',
+        },
+            row.cover,
+            el('span', { class: 'playlist-text' }, row.title, el('small', { text: 'Playlist' })),
+            row.hint,
+        );
+        row.main.addEventListener('click', () => showPlayer(row.li.classList.contains('is-open') ? null : id));
+        row.li = el('li', { class: 'playlist' }, row.main, row.open);
+        playlistRows.set(id, row);
+        return row.li;
+    }
+
+    // loads one playlist into the Spotify player above the list; null hides it
+    function showPlayer(id) {
+        playlistRows.forEach((row, rowId) => {
+            const on = rowId === id;
+            row.li.classList.toggle('is-open', on);
+            row.main.setAttribute('aria-expanded', String(on));
+            row.hint.textContent = on ? 'Hide' : 'Listen';
+        });
+        if (!id) {
+            musicPlayer.replaceChildren();
+            musicPlayer.hidden = true;
+            return;
+        }
+        musicPlayer.replaceChildren(el('iframe', {
+            src: `https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`,
+            title: `Spotify player: ${playlistRows.get(id).data.title}`,
+            allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture',
+        }));
+        musicPlayer.hidden = false;
+    }
+
+    function refreshPlaylists() {
+        if (playlistsRefreshed) return;
+        playlistsRefreshed = true;
+        playlistRows.forEach((row) => {
+            fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(row.data.url)}`)
+                .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
+                .then((info) => {
+                    if (info.title) {
+                        row.data.title = info.title;
+                        row.title.textContent = info.title;
+                        row.open.setAttribute('aria-label', `Open ${info.title} in Spotify`);
+                    }
+                    if (info.thumbnail_url) row.cover.src = info.thumbnail_url;
+                })
+                .catch(() => { /* Spotify didn't answer, keep the title and cover from the config */ });
+        });
+    }
+
+    playlistList.replaceChildren(...PLAYLISTS.filter((p) => playlistId(p.url)).map(playlistRow));
+
+    appHooks.music = {
+        open: refreshPlaylists,
+        close: () => showPlayer(null),
+    };
 
     /* ======================================================================
        Calculator
@@ -1129,6 +1228,7 @@
             ['cd <dir>', 'open a folder'],
             ['open <app>', `open an app: ${APPS.filter((a) => a !== 'terminal').join(', ')}`],
             ['projects', 'list my GitHub repos'],
+            ['playlists', 'list my Spotify playlists'],
             ['socials', 'where to find me'],
             ['history', "commands you've typed"],
             ['date', 'current date and time'],
@@ -1190,7 +1290,16 @@
                     term.out.append(row);
                     return undefined;
                 }
-                if (dir === 'music') return print(span('empty, open the Music app instead', 't-muted'));
+                if (dir === 'music') {
+                    if (!PLAYLISTS.length) return undefined;
+                    const row = el('div');
+                    PLAYLISTS.forEach((p, i) => {
+                        if (i) row.append('  ');
+                        row.append(link(p.url, /\s/.test(p.title) ? `'${p.title}'` : p.title));
+                    });
+                    term.out.append(row);
+                    return undefined;
+                }
                 if (!Object.hasOwn(FILES, target) && !Object.hasOwn(FILES, `${dir}/`) && dir !== '~' && dir !== '.') {
                     return print(span(`ls: cannot access '${target}': No such file or directory`, 't-err'));
                 }
@@ -1232,6 +1341,12 @@
             return openApp(app, { focusContent: false });
         },
         projects: printProjects,
+        playlists: () => {
+            if (!PLAYLISTS.length) return print('no playlists yet.');
+            PLAYLISTS.forEach((p) => print(span('♪ ', 't-accent'), link(p.url, p.title)));
+            term.out.append(el('div', { class: 't-muted', style: 'margin-top:8px', text: "run 'open music' to play them here." }));
+            return undefined;
+        },
         socials: printSocials,
         links: printSocials,
         history: () => {
